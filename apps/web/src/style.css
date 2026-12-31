@@ -1,0 +1,35 @@
+body {
+  background: #edf5f4;
+  color: #103747;
+  font: 1.125rem/1.6 system-ui;
+  margin: 0;
+}
+main {
+  max-width: 34rem;
+  margin: 12vh auto;
+  padding: 2rem;
+  background: white;
+  border-top: 5px solid #097568;
+}
+header {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+h1 {
+  line-height: 1.15;
+}
+button {
+  font: inherit;
+  border: 1px solid;
+  background: #075e58;
+  color: white;
+  border-radius: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #103747;
+  outline-offset: 4px;
+}

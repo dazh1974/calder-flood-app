@@ -1,0 +1,40 @@
+# Calder Flood
+
+## Local development
+
+Use Node.js 24 LTS or 26, pnpm 12.31.0 and a running Docker engine with Compose v2 supporting `up --wait`. Allow several GB for the initial image download. No Azure subscription or cloud credentials are needed.
+
+From the repository root run
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://127.0.0.1:5173 and look for “Database ready”. The page checks every ten seconds. Tab to **Check again** and press Enter for an immediate update. The Vite proxy forwards `/api/health` to Fastify on port 3000. The endpoint checks the installed PostgreSQL extensions and returns HTTP 503 if either is missing or the database is unavailable.
+
+Compose runs PostgreSQL on port 55432 (database `calder`, user `postgres`, password `calder-local`) and the Azurite blob emulator on port 11000. The API uses a separate unprivileged `calder_health` login. All ports bind to loopback. Use only on a trusted development machine with disposable data. Azurite is independent of database health.
+
+## Verify the stack
+
+In another terminal run
+
+```sh
+pnpm check
+docker compose ps
+docker compose exec db psql -U postgres -d calder -c 'SELECT extname, extversion FROM pg_extension'
+curl -i http://127.0.0.1:5173/api/health
+docker compose stop db
+```
+
+Check again in the browser. Expect “Database offline” and HTTP 503 from the same curl command. Run `docker compose up -d --wait db` and retry. Expect HTTP 200 and both PostGIS and TimescaleDB without restarting the API.
+
+With the stack healthy, run `pnpm exec playwright install chromium` once and `pnpm exec playwright test` to check API failure and keyboard recovery in a narrow browser. To use installed Google Chrome instead, run `CHROME_CHANNEL=chrome pnpm exec playwright test`.
+
+## Shutdown and reset
+
+Press Ctrl+C in the development terminal, then run `pnpm stop`. Named volumes preserve local data. Restart with `pnpm dev`.
+
+Extension setup runs on first database initialisation. Check `docker compose logs db` if startup fails. To reapply setup without deleting data, run `docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d calder < extensions.sql` with PostgreSQL running.
+
+For a clean reset, stop the development processes and run `docker compose down --volumes` **only if you intend to delete this project's local database and blob data**. Run `pnpm dev` to initialise fresh volumes.

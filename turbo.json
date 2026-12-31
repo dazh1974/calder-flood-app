@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "dev": { "cache": false, "persistent": true },
+    "test": {},
+    "build": { "outputs": ["dist/**"] },
+    "typecheck": {}
+  }
+}

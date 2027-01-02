@@ -1,16 +1,29 @@
-import Fastify from "fastify";
-export function createApi(extensions: () => Promise<string[]>) {
-  const api = Fastify();
-  api.get("/api/health", async (_, reply) => {
+import {
+  Controller,
+  Get,
+  Inject,
+  Module,
+  ServiceUnavailableException,
+} from "@nestjs/common";
+import { Database } from "./database.js";
+
+@Controller("api")
+class HealthController {
+  constructor(@Inject(Database) private readonly database: Database) {}
+  @Get("health")
+  async check() {
+    let names: string[];
     try {
-      const names = await extensions();
-      if (!["timescaledb", "postgis"].every((name) => names.includes(name))) {
-        return reply.code(503).send({ database: "missing extensions" });
-      }
-      return { database: "ready" };
+      names = await this.database.extensions();
     } catch {
-      return reply.code(503).send({ database: "offline" });
+      throw new ServiceUnavailableException({ database: "offline" });
     }
-  });
-  return api;
+    if (!["timescaledb", "postgis"].every((name) => names.includes(name))) {
+      throw new ServiceUnavailableException({ database: "missing extensions" });
+    }
+    return { database: "ready" };
+  }
 }
+
+@Module({ controllers: [HealthController], providers: [Database] })
+export class HealthModule {}

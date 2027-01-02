@@ -1,24 +1,41 @@
-import { test, expect } from "vitest";
-import { createApi } from "./status.js";
-test("reports outages without leaking details and recovers", async () => {
-  let down = true;
-  const app = createApi(async () => {
-    if (down) throw Error("secret");
-    return ["timescaledb", "postgis"];
-  });
-  const response = await app.inject("/api/health");
-  expect(response.statusCode).toBe(503);
-  expect(response.json()).toEqual({ database: "offline" });
-  down = false;
-  expect((await app.inject("/api/health")).json()).toEqual({
-    database: "ready",
-  });
-  await app.close();
-});
-test("requires both extensions", async () => {
-  const app = createApi(async () => ["postgis"]);
-  expect((await app.inject("/api/health")).json()).toEqual({
-    database: "missing extensions",
-  });
-  await app.close();
+import "reflect-metadata";
+import {
+  FastifyAdapter,
+  type NestFastifyApplication,
+} from "@nestjs/platform-fastify";
+import { Test } from "@nestjs/testing";
+import { test, expect, vi } from "vitest";
+import { AppModule } from "./app.module.js";
+import { Database } from "./database.js";
+
+test("Fastify health route reports missing extensions, outage and recovery", async () => {
+  const extensions = vi
+    .fn()
+    .mockResolvedValueOnce(["postgis"])
+    .mockResolvedValueOnce(["timescaledb"])
+    .mockRejectedValueOnce(Error("secret"))
+    .mockResolvedValueOnce(["postgis", "timescaledb"]);
+  const module = await Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(Database)
+    .useValue({ extensions })
+    .compile();
+  const app = module.createNestApplication<NestFastifyApplication>(
+    new FastifyAdapter(),
+  );
+  await app.init();
+  try {
+    expect(app.getHttpAdapter().getType()).toBe("fastify");
+    for (const database of [
+      "missing extensions",
+      "missing extensions",
+      "offline",
+      "ready",
+    ]) {
+      const response = await app.inject({ method: "GET", url: "/api/health" });
+      expect(response.statusCode).toBe(database === "ready" ? 200 : 503);
+      expect(response.json()).toEqual({ database });
+    }
+  } finally {
+    await app.close();
+  }
 });

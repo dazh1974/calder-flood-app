@@ -26,7 +26,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://127.0.0.1:5173 and look for “Database ready”. The page checks every ten seconds. Tab to **Check again** and press Enter for an immediate update. The Vite proxy forwards `/api/health` to Fastify on port 3000. The endpoint checks the installed PostgreSQL extensions and returns HTTP 503 if either is missing or the database is unavailable.
+Open http://127.0.0.1:5173 and look for “Database ready”. The page checks every ten seconds. Tab to **Check again** and press Enter for an immediate update. The Vite proxy forwards `/api/health` to NestJS through its Fastify adapter on port 3000. The endpoint checks the installed PostgreSQL extensions and returns HTTP 503 if either is missing or the database is unavailable.
 
 Compose runs PostgreSQL on port 55432 (database `calder`, user `postgres`, password `calder-local`) and the Azurite blob emulator on port 11000. The API uses a separate unprivileged `calder_health` login. All ports bind to loopback. Use only on a trusted development machine with disposable data. Azurite is independent of database health.
 

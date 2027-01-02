@@ -6,7 +6,7 @@ The first local release exercises a single observation path. Later releases add 
 
 1. An ingestion worker discovers the provider station and measured series. It retrieves observations incrementally, preserves original values and applies the [data conventions](data.md). Keep provider adapters behind domain interfaces.
 2. PostgreSQL holds station metadata and time series. PostGIS supports spatial queries and TimescaleDB supports historical analysis. Use Drizzle for database access and migrations, including explicit extension setup. Check hosting compatibility and available TimescaleDB features before deployment.
-3. A Fastify API exposes versioned, validated station and observation contracts. Keep database records private to the persistence layer. Use Zod at TypeScript boundaries and test shared contracts against Python consumers.
+3. A NestJS API using the Fastify adapter exposes versioned, validated station and observation contracts. Keep database records private to the persistence layer. Use Zod at TypeScript boundaries and test shared contracts against Python consumers.
 4. The React client uses TanStack Query for server data and Zustand for shared client state. A selected station and time window drive the map, ECharts graph and accessible table together. Keep station-relative readings separate from terrain elevations.
 
 ## Repository boundaries
@@ -16,7 +16,7 @@ Use pnpm workspaces and Turborepo for the modular monolith. Introduce directorie
 | Planned path | Responsibility |
 | --- | --- |
 | apps/web | React, Vite, TypeScript, React Router, Tailwind CSS and shadcn/ui |
-| apps/api | Fastify endpoints and module composition |
+| apps/api | NestJS modules, controllers and providers with the Fastify adapter |
 | workers | Independently executable ingestion, geospatial, forecasting and simulation jobs |
 | packages | Contracts, domain logic, database, geospatial utilities and shared configuration |
 | infrastructure | Terraform definitions and environment configuration |
@@ -46,3 +46,4 @@ See [engineering standards](engineering.md) for GitHub Actions checks, security,
 - [0005 PostgreSQL extensions](adr/0005-spatial-and-time-series-data.md)
 - [0006 Azure Blob Storage](adr/0006-azure-blob-storage.md)
 - [0007 Azure deployment](adr/0007-azure-deployment.md)
+- [0008 NestJS, Fastify and Drizzle](adr/0008-api-framework.md)

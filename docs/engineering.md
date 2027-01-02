@@ -20,7 +20,7 @@ Preserve original provider values and quality flags separately from application 
 
 ## Branches and releases
 
-Use trunk-based development with short-lived branches and a protected `main`. Link pull requests to GitHub issues and require automated checks to pass before squash merging. Tag releases using semantic versioning, generate changelogs automatically and use Dependabot for dependency updates.
+Use trunk-based development with short-lived branches and a protected `main`. Link pull requests to GitHub issues and require passing automated checks and human PR approval before squash merging. Tag releases using semantic versioning, generate changelogs automatically and use Dependabot for dependency updates.
 
 ## Observability
 
@@ -52,4 +52,4 @@ Target WCAG 2.2 AA. Support keyboard navigation, screen readers, high contrast a
 
 Meet the issue acceptance criteria and demonstrate the outcome locally. Pass automated tests, type checks, linting and architectural boundary checks. Verify accessibility, loading and error states where applicable. Review privacy and security, avoid unnecessary dependencies and update relevant documentation. Record evidence of the checks in the pull request linked to the issue.
 
-Use GitHub Actions for automated checks, including dependency and security scans. Use Conventional Commits, squash merges, semantic release tags and automated changelogs as described above. See the [approval workflow](agents/issue-tracker.md#planning-and-approval) before assigning work to agents.
+Use GitHub Actions for automated checks, including dependency and security scans. Use Conventional Commits, squash merges, semantic release tags and automated changelogs as described above. See the [agent workflow](agents/issue-tracker.md#planning-and-review) before assigning work to agents.

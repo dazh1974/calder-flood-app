@@ -13,21 +13,21 @@ Before creating the first issue each session, verify the target with
 Use GitHub sub-issues and blocking dependencies where available.
 Otherwise, put `Part of #<parent>` and `Blocked by: #<number>` in
 the child issue and list it in the parent's task list.
-Closing blockers clears technical dependencies only. Every agent action still requires [human manager approval](../../AGENTS.md).
+Closing blockers clears technical dependencies only.
 
-## Planning and approval
+## Planning and review
 
 Use one milestone per release, an epic per capability and small independently verifiable issues beneath it. Add further sub-issues only where needed. Include problem, outcome, scope, exclusions, acceptance criteria, technical considerations, ADRs, tests, accessibility, dependencies and the [definition of done](../engineering.md#definition-of-done).
 
-Leave planned tickets unassigned and marked awaiting manager approval. A human manager names the agent, issue, permitted scope and run, plus any token or cost ceiling. Supply the approval directly or through a verified launcher. Require fresh approval for each new run or agent. A label change or ticket comment alone cannot start work.
+Leave planned tickets unassigned. Apply `ready-for-agent` when a ticket is fully specified for agent implementation. Omit the former manager approval label and boilerplate. A direct implementation request starts preflight. Labels and cleared blockers alone never start work. Follow [AGENTS.md](../../AGENTS.md) for scope, budgets and decisions requiring advance approval.
 
-Before invoking an agent, the operator must verify approval and configure launcher limits when a hard cap is needed. Repository instructions alone cannot prevent invocation or enforce token spending.
+Before invoking an agent, configure launcher limits when a hard cap is needed. Repository instructions alone cannot prevent invocation or enforce token spending.
 
 ## Pull requests
 
-**PRs as a request surface: no.**
+Use GitHub Issues for requests. For an eligible issue, push the feature branch and open a draft PR against main unless the user requested local-only work. Include verification evidence and any limitations. A human must review and approve the PR before merge. Agents never merge.
 
 ## Wayfinding
 
 Label the map issue `wayfinder:map` and its children `wayfinder:<type>`.
-Use research, prototype, grilling or task as the type. Only claim the specific issue authorised for this run once its blockers are closed. Record the outcome and issue link under the map's decisions when authorised to update it. Stop after the approved task.
+Use research, prototype, grilling or task as the type. Only claim the specific issue requested once its blockers are closed. Record the outcome and issue link under the map's decisions when authorised to update it. Stop after the requested task.

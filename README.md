@@ -54,4 +54,4 @@ Extension setup runs on first database initialisation. Check `docker compose log
 
 For a clean reset, stop the development processes and run `docker compose down --volumes` **only if you intend to delete this project's local database and blob data**. Run `pnpm dev` to initialise fresh volumes.
 
-Agents must follow the [manager approval rules](AGENTS.md) before doing any work. An open issue, an assignment or a cleared dependency grants no authority to start.
+To implement an eligible issue, use `$implement-issue #42` with the target issue number. The agent opens a draft PR for human review and approval. See [AGENTS.md](AGENTS.md) for changes that require advance approval.

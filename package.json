@@ -4,7 +4,7 @@
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "docker compose up -d --wait && turbo dev",
-    "check": "turbo test typecheck build && eslint apps smoke playwright.config.ts && prettier --check apps smoke playwright.config.ts",
+    "check": "turbo test typecheck build && eslint apps workers smoke playwright.config.ts && prettier --check apps workers smoke playwright.config.ts",
     "stop": "docker compose down"
   },
   "devDependencies": {

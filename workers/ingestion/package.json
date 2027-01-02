@@ -1,0 +1,17 @@
+{
+  "name": "ingestion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run src",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "todmorden": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "tsx": "^4"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "@context": "http://environment.data.gov.uk/flood-monitoring/meta/context.jsonld",
+  "meta": {
+    "publisher": "Environment Agency",
+    "licence": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "documentation": "http://environment.data.gov.uk/flood-monitoring/doc/reference",
+    "version": "0.9",
+    "comment": "Status: Beta service",
+    "hasFormat": [
+      "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207.rdf",
+      "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207.ttl",
+      "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207.html"
+    ]
+  },
+  "items": {
+    "@id": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207",
+    "RLOIid": "8205",
+    "catchmentName": "Aire and Calder",
+    "dateOpened": "1996-08-18",
+    "eaAreaName": "North East - Yorkshire",
+    "eaRegionName": "North East",
+    "easting": 393700,
+    "label": "Todmorden",
+    "lat": 53.716861,
+    "long": -2.096931,
+    "measures": [
+      {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/F1207-level-stage-i-15_min----",
+        "label": "Todmorden - level-stage-i-15_min----",
+        "notation": "F1207-level-stage-i-15_min----",
+        "parameter": "level",
+        "parameterName": "Water Level",
+        "period": 900,
+        "qualifier": "Stage",
+        "station": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207",
+        "stationReference": "F1207",
+        "type": [
+          "http://environment.data.gov.uk/flood-monitoring/def/core/Measure",
+          "http://environment.data.gov.uk/flood-monitoring/def/core/WaterLevel"
+        ],
+        "unitName": "---",
+        "valueType": "instantaneous"
+      },
+      {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/F1207-level-stage-i-15_min-V",
+        "label": "Todmorden - level-stage-i-15_min-V",
+        "latestReading": {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/data/readings/F1207-level-stage-i-15_min-V/2026-12-09T15-00-00Z",
+          "date": "2026-12-09",
+          "dateTime": "2026-12-09T15:00:00Z",
+          "measure": "http://environment.data.gov.uk/flood-monitoring/id/measures/F1207-level-stage-i-15_min-V",
+          "value": 0.51
+        },
+        "notation": "F1207-level-stage-i-15_min-V",
+        "parameter": "level",
+        "parameterName": "Water Level",
+        "period": 900,
+        "qualifier": "Stage",
+        "station": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207",
+        "stationReference": "F1207",
+        "type": [
+          "http://environment.data.gov.uk/flood-monitoring/def/core/Measure",
+          "http://environment.data.gov.uk/flood-monitoring/def/core/WaterLevel"
+        ],
+        "unitName": "V",
+        "valueType": "instantaneous"
+      },
+      {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/F1207-level-stage-i-15_min-m",
+        "label": "Todmorden - level-stage-i-15_min-m",
+        "latestReading": {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/data/readings/F1207-level-stage-i-15_min-m/2027-01-02T12-45-00Z",
+          "date": "2027-01-02",
+          "dateTime": "2027-01-02T12:45:00Z",
+          "measure": "http://environment.data.gov.uk/flood-monitoring/id/measures/F1207-level-stage-i-15_min-m",
+          "value": 0.52
+        },
+        "notation": "F1207-level-stage-i-15_min-m",
+        "parameter": "level",
+        "parameterName": "Water Level",
+        "period": 900,
+        "qualifier": "Stage",
+        "station": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207",
+        "stationReference": "F1207",
+        "type": [
+          "http://environment.data.gov.uk/flood-monitoring/def/core/Measure",
+          "http://environment.data.gov.uk/flood-monitoring/def/core/WaterLevel"
+        ],
+        "unit": "http://qudt.org/1.1/vocab/unit#Meter",
+        "unitName": "m",
+        "valueType": "instantaneous"
+      }
+    ],
+    "northing": 424500,
+    "notation": "F1207",
+    "riverName": "River Calder",
+    "stageScale": {
+      "@id": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207/stageScale",
+      "datum": 123.45,
+      "highestRecent": {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207/stageScale/highestRecent",
+        "dateTime": "2012-06-22T07:35:00",
+        "value": 2.358
+      },
+      "maxOnRecord": {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207/stageScale/maxOnRecord",
+        "dateTime": "2015-12-26T12:15:00",
+        "value": 2.768
+      },
+      "minOnRecord": {
+        "@id": "http://environment.data.gov.uk/flood-monitoring/id/stations/F1207/stageScale/minOnRecord",
+        "dateTime": "2008-08-07T02:30:00",
+        "value": -0.058
+      },
+      "scaleMax": 3,
+      "typicalRangeHigh": 1.3,
+      "typicalRangeLow": 0.104
+    },
+    "stationReference": "F1207",
+    "status": "http://environment.data.gov.uk/flood-monitoring/def/core/statusActive",
+    "town": "Todmorden",
+    "type": [
+      "http://environment.data.gov.uk/flood-monitoring/def/core/SingleLevel",
+      "http://environment.data.gov.uk/flood-monitoring/def/core/Station"
+    ],
+    "wiskiID": "F1207"
+  }
+}

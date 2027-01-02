@@ -1,0 +1,33 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16
+    environment:
+      POSTGRES_PASSWORD: calder-local
+      POSTGRES_DB: calder
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - data:/home/postgres/pgdata/data
+      - ./extensions.sql:/docker-entrypoint-initdb.d/100-extensions.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "postgres",
+          "-d",
+          "calder",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+  blob:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    command: azurite-blob --blobHost 0.0.0.0 --location /data
+    ports: ["127.0.0.1:11000:10000"]
+    volumes: ["blob:/data"]
+volumes:
+  data:
+  blob:

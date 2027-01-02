@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "experimentalDecorators": true,
+    "target": "ES2023",
+    "module": "NodeNext",
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

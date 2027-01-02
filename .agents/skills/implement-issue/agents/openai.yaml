@@ -1,0 +1,6 @@
+interface:
+  display_name: "Implement one Calder issue"
+  short_description: "Implement one manager-approved GitHub issue"
+  default_prompt: "Use $implement-issue for issue #<number> after explicit manager approval."
+policy:
+  allow_implicit_invocation: false

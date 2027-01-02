@@ -1,4 +1,19 @@
-# Calder Flood
+# Calder Flood App
+
+Explore how river levels, rainfall and flooding change across the Upper Calder Valley, from the headwaters to Luddenden Foot.
+
+**Project status — local development stack available.** The monitoring features are planned.
+
+## Start here
+
+The first milestone follows one reading from the [River Calder at Todmorden](https://check-for-flooding.service.gov.uk/station/8205) to a selectable 2D map station and an accessible history chart. See the [roadmap](docs/roadmap.md) and [GitHub milestones](https://github.com/dazh1974/calder-flood-app/milestones).
+
+| Question | Guide |
+| --- | --- |
+| Who is this for and what will it do? | [Product](docs/product.md) · [Glossary](GLOSSARY.md) |
+| How should the interface behave? | [Design](docs/design.md) |
+| How do readings and terrain reach the map? | [Data](docs/data.md) · [Architecture and decisions](docs/architecture.md) |
+| How do we deliver changes? | [Engineering](docs/engineering.md) · [Issue workflow](docs/agents/issue-tracker.md) |
 
 ## Local development
 
@@ -38,3 +53,5 @@ Press Ctrl+C in the development terminal, then run `pnpm stop`. Named volumes pr
 Extension setup runs on first database initialisation. Check `docker compose logs db` if startup fails. To reapply setup without deleting data, run `docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d calder < extensions.sql` with PostgreSQL running.
 
 For a clean reset, stop the development processes and run `docker compose down --volumes` **only if you intend to delete this project's local database and blob data**. Run `pnpm dev` to initialise fresh volumes.
+
+Agents must follow the [manager approval rules](AGENTS.md) before doing any work. An open issue, an assignment or a cleared dependency grants no authority to start.
